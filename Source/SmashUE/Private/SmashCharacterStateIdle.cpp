@@ -4,7 +4,9 @@
 #include "SmashCharacterStateIdle.h"
 #include "ASmashCharacter.h"
 #include "SmashCharacterStateMachine.h"
+#include "SmashCharacterSettings.h"
 
+const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
 ESmashCharacterStateID USmashCharacterStateIdle::GetStateID()
 {
 	return ESmashCharacterStateID::Idle;
@@ -44,7 +46,7 @@ void USmashCharacterStateIdle::StateTick(float DeltaTime)
 		TEXT("Tick StateIdle")
 		);
 	
-	if (FMath::Abs(Character->GetInputMoveX()) > 0.1f)
+	if (FMath::Abs(Character->GetInputMoveX()) > CharacterSettings->InputMoveXTreshold)
 	{
 		StateMachine -> ChangeState(ESmashCharacterStateID::Walk);
 	}

@@ -18,6 +18,7 @@ class USmashCharacterState : public UActorComponent
 
 public:	
 	// Sets default values for this component's properties
+	
 	USmashCharacterState();
 	
 	virtual ESmashCharacterStateID GetStateID();
