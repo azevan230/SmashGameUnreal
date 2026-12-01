@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "InputActionValue.h"
 #include "GameFramework/Character.h"
 #include "ASmashCharacter.generated.h"
 
@@ -76,4 +77,17 @@ protected:
 	
 #pragma endregion
 	
+#pragma region Input Move X
+	
+public:
+	float GetInputMoveX() const;
+	
+protected:
+	UPROPERTY()
+	float InputMoveX = 0.f;
+	
+private:
+	void BindInputMoveXAxisAndActions(UEnhancedInputComponent* EnhancedInputComponent);
+	void OnInputMoveX(const FInputActionValue& InputActionValue);
+#pragma endregion
 };
