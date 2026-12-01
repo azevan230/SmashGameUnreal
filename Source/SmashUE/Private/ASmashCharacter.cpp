@@ -2,6 +2,8 @@
 
 
 #include "ASmashCharacter.h"
+
+#include "EnhancedInputSubsystems.h"
 #include "SmashCharacterStateMachine.h"
 
 // Sets default values
@@ -40,6 +42,7 @@ void ASmashCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+	SetupMappingContextIntoController();
 }
 
 float ASmashCharacter::GetOrientX() const
@@ -68,5 +71,19 @@ void ASmashCharacter::InitStateMachine()
 {
 	if (StateMachine == nullptr) return;
 	StateMachine->Init(this);
+}
+
+void ASmashCharacter::SetupMappingContextIntoController() const
+{
+	APlayerController* PlayerController = Cast<APlayerController>(Controller);
+	if (PlayerController == nullptr) return;
+	
+	ULocalPlayer* Player = PlayerController->GetLocalPlayer();
+	if (Player == nullptr) return;
+	
+	UEnhancedInputLocalPlayerSubsystem* InputSystem = Player->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>();
+	if (InputSystem == nullptr) return;
+	
+	InputSystem->AddMappingContext(InputMappingContext,0);
 }
 

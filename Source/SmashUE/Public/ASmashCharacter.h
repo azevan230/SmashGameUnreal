@@ -6,6 +6,8 @@
 #include "GameFramework/Character.h"
 #include "ASmashCharacter.generated.h"
 
+class UInputMappingContext;
+class USmashCharacterInputData;
 class USmashCharacterStateMachine;
 
 UCLASS()
@@ -45,6 +47,7 @@ protected:
 	
 	void RotateMeshUsingOrientX() const; 
 #pragma endregion
+	
 #pragma region State Machine
 
 public:
@@ -58,4 +61,19 @@ protected:
 	UPROPERTY(BlueprintReadOnly)
 	TObjectPtr<USmashCharacterStateMachine> StateMachine;
 #pragma endregion
+	
+#pragma region Input Data / Mapping Context
+
+public:
+	UPROPERTY()
+	TObjectPtr<UInputMappingContext> InputMappingContext;
+	
+	UPROPERTY()
+	TObjectPtr<USmashCharacterInputData> InputData;
+	
+protected:
+	void SetupMappingContextIntoController() const;
+	
+#pragma endregion
+	
 };

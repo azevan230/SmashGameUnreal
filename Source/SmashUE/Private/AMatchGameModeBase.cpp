@@ -1,5 +1,6 @@
 #include "AMatchGameModeBase.h"
 #include "ASmashCharacter.h"
+#include "SmashCharacterSettings.h"
 #include "Arena/arenaPlayerStart.h"
 #include "Arena/ArenaSettings.h"
 #include "Kismet/GameplayStatics.h"
@@ -60,6 +61,8 @@ TSubclassOf<ASmashCharacter> AMatchGameModeBase::GetSmashCharacterClassFromInput
 
 void AMatchGameModeBase::SpawnCharacters(const TArray<AArenaPlayerStart*>& SpawnPoints)
 {
+	USmashCharacterInputData* InputData = LoadInputDataFromConfig();
+	UInputMappingContext* InputMappingContext = LoadInputMappingContextFromConfig();
 	for (AArenaPlayerStart* SpawnPoint : SpawnPoints)
 	{
 		EAutoReceiveInput::Type InputType = SpawnPoint->AutoReceiveInput.GetValue();
@@ -71,6 +74,8 @@ void AMatchGameModeBase::SpawnCharacters(const TArray<AArenaPlayerStart*>& Spawn
 		SpawnPoint->GetTransform());
 		
 		if (NewCharacter == nullptr) continue;
+		NewCharacter->InputData = InputData;
+		NewCharacter->InputMappingContext = InputMappingContext;
 		NewCharacter->AutoPossessPlayer = SpawnPoint->AutoReceiveInput;
 		NewCharacter->SetOrientX(SpawnPoint->GetStartOrientX());
 		NewCharacter->FinishSpawning(SpawnPoint->GetTransform());
@@ -79,3 +84,16 @@ void AMatchGameModeBase::SpawnCharacters(const TArray<AArenaPlayerStart*>& Spawn
 	}
 }
 
+USmashCharacterInputData* AMatchGameModeBase::LoadInputDataFromConfig()
+{
+	const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
+	if (CharacterSettings == nullptr) return  nullptr;
+	return CharacterSettings->InputData.LoadSynchronous();
+}
+
+UInputMappingContext* AMatchGameModeBase::LoadInputMappingContextFromConfig()
+{
+	const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
+	if (CharacterSettings == nullptr) return  nullptr;
+	return CharacterSettings->InputMappingContext.LoadSynchronous();
+}
