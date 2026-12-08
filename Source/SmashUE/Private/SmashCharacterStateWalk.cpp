@@ -6,7 +6,7 @@
 
 
 
-const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
+
 ESmashCharacterStateID USmashCharacterStateWalk::GetStateID()
 {
 	return ESmashCharacterStateID::Walk;
@@ -37,7 +37,7 @@ void USmashCharacterStateWalk::StateExit(ESmashCharacterStateID NextStateID)
 void USmashCharacterStateWalk::StateTick(float DeltaTime)
 {
 	Super::StateTick(DeltaTime);
-	
+	const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
 	GEngine->AddOnScreenDebugMessage(
 		-1,
 		3.f,

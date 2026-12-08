@@ -6,7 +6,6 @@
 #include "SmashCharacterStateMachine.h"
 #include "SmashCharacterSettings.h"
 
-const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
 ESmashCharacterStateID USmashCharacterStateIdle::GetStateID()
 {
 	return ESmashCharacterStateID::Idle;
@@ -38,7 +37,8 @@ void USmashCharacterStateIdle::StateExit(ESmashCharacterStateID NextStateID)
 void USmashCharacterStateIdle::StateTick(float DeltaTime)
 {
 	Super::StateTick(DeltaTime);
-	
+	const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
+
 	GEngine->AddOnScreenDebugMessage(
 		-1,
 		3.f,
