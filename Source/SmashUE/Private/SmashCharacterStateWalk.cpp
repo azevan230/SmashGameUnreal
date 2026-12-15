@@ -5,8 +5,6 @@
 #include "SmashCharacterSettings.h"
 
 
-
-
 ESmashCharacterStateID USmashCharacterStateWalk::GetStateID()
 {
 	return ESmashCharacterStateID::Walk;
@@ -29,12 +27,6 @@ void USmashCharacterStateWalk::StateTick(float DeltaTime)
 {
 	Super::StateTick(DeltaTime);
 	const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
-	GEngine->AddOnScreenDebugMessage(
-		-1,
-		3.f,
-		FColor::Green,
-		TEXT("Tick StateWalk")
-		);
 	
 	if (FMath::Abs(Character->GetInputMoveX()) < CharacterSettings->InputMoveXTreshold)
 	{
