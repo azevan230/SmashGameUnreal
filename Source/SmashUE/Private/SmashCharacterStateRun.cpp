@@ -2,6 +2,11 @@
 
 
 #include "SmashCharacterStateRun.h"
+#include "ASmashCharacter.h"
+#include "SmashCharacterSettings.h"
+#include "SmashCharacterStateMachine.h"
+
+class USmashCharacterSettings;
 
 ESmashCharacterStateID USmashCharacterStateRun::GetStateID()
 {
@@ -34,11 +39,15 @@ void USmashCharacterStateRun::StateExit(ESmashCharacterStateID NextStateID)
 void USmashCharacterStateRun::StateTick(float DeltaTime)
 {
 	Super::StateTick(DeltaTime);
-	
-	GEngine->AddOnScreenDebugMessage(
-		-1,
-		3.f,
-		FColor::Green,
-		TEXT("Tick StateRun")
-		);
+	const USmashCharacterSettings* CharacterSettings = GetDefault<USmashCharacterSettings>();
+
+	if (FMath::Abs(Character->GetInputMoveX()) < CharacterSettings->InputMoveXTreshold)
+	{
+		StateMachine->ChangeState(ESmashCharacterStateID::Idle);
+	}
+	else
+	{
+		Character->SetOrientX(Character->GetInputMoveX());
+		Character->AddMovementInput(FVector::ForwardVector, Character->GetOrientX());
+	}
 }
